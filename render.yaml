@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: thomas-website
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/status

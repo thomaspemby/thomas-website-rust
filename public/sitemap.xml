@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://thomaspembertonmarsh.com/</loc>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://thomaspembertonmarsh.com/images/portrait.jpg</image:loc>
+      <image:title>Thomas Pemberton-Marsh</image:title>
+      <image:caption>Portrait of Thomas Pemberton-Marsh, Branch Chairman for Egham &amp; Thorpe</image:caption>
+    </image:image>
+  </url>
+  <url><loc>https://thomaspembertonmarsh.com/experience.html</loc><priority>0.8</priority></url>
+  <url><loc>https://thomaspembertonmarsh.com/writing.html</loc><priority>0.8</priority></url>
+  <url><loc>https://thomaspembertonmarsh.com/map.html</loc><priority>0.6</priority></url>
+</urlset>

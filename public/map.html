@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Map · Thomas Pemberton-Marsh</title>
+<meta name="description" content="Where Thomas Pemberton-Marsh operates: Egham & Thorpe and Royal Holloway, University of London.">
+<link rel="canonical" href="https://thomaspembertonmarsh.com/map.html">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Thomas Pemberton-Marsh">
+<meta property="og:title" content="Map · Thomas Pemberton-Marsh">
+<meta property="og:description" content="Where Thomas Pemberton-Marsh operates: Egham & Thorpe and Royal Holloway, University of London.">
+<meta property="og:url" content="https://thomaspembertonmarsh.com/map.html">
+<meta property="og:image" content="https://thomaspembertonmarsh.com/images/portrait.jpg">
+<meta property="og:image:alt" content="Portrait of Thomas Pemberton-Marsh">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Map · Thomas Pemberton-Marsh">
+<meta name="twitter:description" content="Where Thomas Pemberton-Marsh operates: Egham & Thorpe and Royal Holloway, University of London.">
+<meta name="twitter:image" content="https://thomaspembertonmarsh.com/images/portrait.jpg">
+<meta name="theme-color" content="#205493">
+<meta name="author" content="Thomas Pemberton-Marsh">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="The Chamber Brief" href="https://thomaspm.substack.com/feed">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23205493'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' fill='white' font-family='Georgia,serif' font-size='24' font-weight='700'%3ETP%3C/text%3E%3C/svg%3E">
+<meta name="geo.region" content="GB-SRY">
+<meta name="geo.placename" content="Egham">
+<meta name="geo.position" content="51.431;-0.544">
+<meta name="ICBM" content="51.431, -0.544">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":"Places Thomas Pemberton-Marsh operates","itemListElement":[
+{"@type":"ListItem","position":1,"item":{"@type":"Place","name":"Egham & Thorpe","geo":{"@type":"GeoCoordinates","latitude":51.431,"longitude":-0.544}}},
+{"@type":"ListItem","position":2,"item":{"@type":"CollegeOrUniversity","name":"Royal Holloway, University of London","geo":{"@type":"GeoCoordinates","latitude":51.425,"longitude":-0.565}}}]}
+</script>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">Thomas Pemberton-Marsh<span>.</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="experience.html">Experience</a>
+    <a href="writing.html">Writing</a>
+    <a href="map.html" class="active">Map</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+    <a class="nav-cta" href="https://www.linkedin.com/in/thomas-pemberton-marsh-40aa5b326/" target="_blank" rel="noopener">Get in touch</a>
+  </nav>
+</header>
+<main>
+  <p class="tag">Map</p>
+  <h1 class="page-title">Where I operate.</h1>
+  <div id="map"></div>
+  <p class="muted" id="mapInfo">The Egham &amp; Thorpe branch — Egham Town, Egham Hythe and Thorpe wards — with Royal Holloway just to the west. Tap a ward for its name.</p>
+  <div class="places">
+    <div class="place" data-lat="51.431" data-lng="-0.544"><strong>📍 Egham &amp; Thorpe branch</strong><span>The three wards Thomas chairs.</span></div>
+    <div class="place" data-lat="51.425" data-lng="-0.565"><strong>🎓 Royal Holloway</strong><span>PPE studies and the Conservative Association he leads.</span></div>
+  </div>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script>
+  var egham=[51.431,-0.544], rhul=[51.425,-0.565];
+  var map=L.map('map',{scrollWheelZoom:false}).setView([51.428,-0.545],13);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri · Ward boundaries: ONS'}).addTo(map);
+  map.on('click',function(){map.scrollWheelZoom.enable();});
+  function pin(emoji){
+    return L.divIcon({className:'map-pin',html:'<div class="pin-bubble">'+emoji+'</div>',iconSize:[44,44],iconAnchor:[22,40]});
+  }
+  L.marker(rhul,{icon:pin('🎓')}).addTo(map)
+    .bindPopup('<strong>Royal Holloway</strong><br>Final-year PPE · RHCA President');
+  fetch('branch.geojson').then(function(r){return r.json();}).then(function(geo){
+    var shades={'Egham Town':'#205493','Egham Hythe':'#3a7d44','Thorpe':'#c84b31'};
+    var layer=L.geoJSON(geo,{
+      style:function(f){
+        var c=shades[f.properties.WD24NM]||'#205493';
+        return {color:c,weight:3,fillColor:c,fillOpacity:0.16};
+      },
+      onEachFeature:function(f,l){
+        l.bindPopup('<strong>'+f.properties.WD24NM+' ward</strong><br>Part of the Egham &amp; Thorpe branch<br><span style="color:#5a6575">Chairman: Thomas Pemberton-Marsh</span>');
+        l.on('mouseover',function(){l.setStyle({fillOpacity:0.32});});
+        l.on('mouseout',function(){l.setStyle({fillOpacity:0.16});});
+      }
+    }).addTo(map);
+    var bounds=layer.getBounds();
+    bounds.extend(rhul);
+    map.fitBounds(bounds,{padding:[36,36]});
+  });
+  document.querySelectorAll('.place').forEach(function(card){
+    card.addEventListener('click',function(){
+      map.flyTo([parseFloat(card.dataset.lat),parseFloat(card.dataset.lng)],14,{duration:1.2});
+    });
+  });
+  </script>
+<script src="app.js"></script>
+</body>
+</html>
